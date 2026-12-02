@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loja online 💻📱 - Compra 🛒 Vendas</title>
+<link rel="stylesheet" href="style.css">
+<link rel="shortcut icon" href="Lojaonline2.png" type="image/png">
+</head>
+<body>
+
+<!-- ================= ACESSO À CONTA ================= -->
+<div id="authView" hidden>
+
+  <!-- Vídeo dos produtos (ficheiro: videos/produtos.mp4) -->
+  <div class="video-topo">
+    <video id="videoProdutos" src="j" autoplay muted loop playsinline preload="auto" controls></video>
+    <p class="video-erro" id="videoErro" hidden>Vídeo não encontrado. Guarde o ficheiro em <b>videos/produtos.mp4</b> (formato MP4).</p>
+  </div>
+  <div class="hero">
+    <img src="Lojaonline2.png" alt="" data-hide>
+    <div class="hero-text">
+      <h1>Compre e venda com confiança</h1>
+      <p>Entre na sua conta ou crie uma nova em poucos segundos.</p>
+    </div>
+  </div>
+  <div class="container">
+
+    <!-- Entrar (sem código: o código só é pedido ao criar conta ou recuperar a senha) -->
+    <form id="loginForm" class="card">
+      <h2>Aceder à conta</h2>
+      <div class="field"><span class="icon">📱</span>
+        <input type="text" id="loginEmail" placeholder="Email ou telemóvel" required autocomplete="username"></div>
+      <div class="field"><span class="icon">🔒</span>
+        <input type="password" id="loginPassword" placeholder="Palavra-passe" required autocomplete="current-password">
+        <button type="button" class="eye" data-target="loginPassword" aria-label="Mostrar palavra-passe">👁</button></div>
+      <div class="row">
+        <label><input type="checkbox" id="remember"> Lembrar-me</label>
+        <a href="#recuperar">Esqueci a palavra-passe</a>
+      </div>
+      <button type="submit" class="btn">Entrar</button>
+      <p class="msg" id="loginMsg"></p>
+      <hr>
+      <p class="small">Ainda não tem conta? <a href="#registo">Criar conta</a></p>
+    </form>
+
+    <!-- Criar conta -->
+    <form id="registerForm" class="card" hidden>
+      <h2>Criar conta</h2>
+      <div class="field"><span class="icon">👤</span>
+        <input type="text" id="regName" placeholder="Nome completo" required autocomplete="name"></div>
+      <div class="field"><span class="icon">📱</span>
+        <input type="text" id="regContact" placeholder="Email ou telemóvel (ex.: 9XXXXXXXX)" required autocomplete="username"></div>
+      <div class="field"><span class="icon">🔒</span>
+        <input type="password" id="regPassword" placeholder="Palavra-passe (mín. 6 caracteres)" minlength="6" required autocomplete="new-password">
+        <button type="button" class="eye" data-target="regPassword" aria-label="Mostrar palavra-passe">👁</button></div>
+      <div class="field"><span class="icon">🔒</span>
+        <input type="password" id="regConfirm" placeholder="Confirmar palavra-passe" required autocomplete="new-password">
+        <button type="button" class="eye" data-target="regConfirm" aria-label="Mostrar palavra-passe">👁</button></div>
+      <label class="filelabel">Foto de perfil (opcional)
+        <input type="file" id="regAvatar" accept="image/*">
+      </label>
+      <button type="submit" class="btn">Criar conta</button>
+      <p class="msg" id="regMsg"></p>
+      <hr>
+      <p class="small">Já tem conta? <a href="#login">Entrar</a></p>
+    </form>
+
+    <!-- Código de verificação (cadastro e recuperação) -->
+    <form id="verifyForm" class="card" hidden>
+      <h2>Verificação</h2>
+      <p class="small" id="verifyInfo"></p>
+      <div class="field"><span class="icon">🔑</span>
+        <input type="text" id="verifyCode" inputmode="numeric" maxlength="6" placeholder="Código de 6 dígitos" required autocomplete="one-time-code"></div>
+      <button type="submit" class="btn">Confirmar</button>
+      <p class="msg" id="verifyMsg"></p>
+      <hr>
+      <p class="small"><a href="#" id="resendCode">Reenviar código</a> · <a href="#" id="cancelVerify">Voltar</a></p>
+    </form>
+
+    <!-- Esqueci a palavra-passe: pedir código -->
+    <form id="forgotForm" class="card" hidden>
+      <h2>Recuperar palavra-passe</h2>
+      <p class="small">Enviamos um código para o seu email ou telemóvel.</p>
+      <div class="field"><span class="icon">📱</span>
+        <input type="text" id="forgotContact" placeholder="Email ou telemóvel" required></div>
+      <button type="submit" class="btn">Enviar código</button>
+      <p class="msg" id="forgotMsg"></p>
+      <hr>
+      <p class="small"><a href="#login">Voltar a entrar</a></p>
+    </form>
+
+    <!-- Nova palavra-passe (depois do código certo) -->
+    <form id="resetForm" class="card" hidden>
+      <h2>Nova palavra-passe</h2>
+      <div class="field"><span class="icon">🔒</span>
+        <input type="password" id="newPass" placeholder="Nova palavra-passe (mín. 6)" minlength="6" required autocomplete="new-password">
+        <button type="button" class="eye" data-target="newPass" aria-label="Mostrar palavra-passe">👁</button></div>
+      <div class="field"><span class="icon">🔒</span>
+        <input type="password" id="newPass2" placeholder="Confirmar nova palavra-passe" required autocomplete="new-password"></div>
+      <button type="submit" class="btn">Guardar palavra-passe</button>
+      <p class="msg" id="resetMsg"></p>
+    </form>
+
+  </div>
+</div>
+
+<!-- ================= LOJA ================= -->
+<div id="shopView" hidden>
+  <header class="topbar">
+    <!-- Logotipo e nome da loja -->
+    <h1><img class="brand" src="Lojaonline2.png" alt="" data-hide> <span id="storeName"></span></h1>
+    <nav>
+      <button class="tab active" data-tab="loja">Loja</button>
+      <button class="tab" data-tab="vender">Vender</button>
+      <button class="tab" data-tab="historico">Compra e Venda</button>
+      <button class="tab" data-tab="meus">Meus produtos</button>
+      <button class="tab" data-tab="carrinho">Carrinho (<span id="cartCount">0</span>)</button>
+      <button class="tab" data-tab="perfil">Perfil</button>
+      <button class="tab" data-tab="livre">Consumidor</button>
+    </nav>
+    <div class="user"><span id="topAvatar"></span> <span id="userName"></span>
+      <button id="logout" class="btn-out">Sair</button></div>
+  </header>
+
+  <main>
+    <section id="loja" class="panel active">
+      <div class="banner"><img src="Todosprodutos.png" alt="" data-hide><h2>Os melhores produtos encontra aqui!</h2></div>
+      <div class="filters">
+        <input type="search" id="search" placeholder="Pesquisar produtos...">
+        <select id="categoryFilter"><option value="">Todas as categorias</option></select>
+      </div>
+      <div id="catChips" class="chips"></div>
+      <div id="grid"></div>
+    </section>
+
+    <section id="vender" class="panel">
+      <h2>Vender um produto</h2>
+      <form id="sellForm" class="sell">
+        <input id="pName" placeholder="Nome do produto" required>
+        <input id="pPrice" type="number" min="1" step="any" placeholder="Preço" required>
+        <select id="pCategory" required></select>
+        <select id="pIcon"></select>
+        <label class="filelabel">Foto do produto (opcional)
+          <input type="file" id="pImage" accept="image/*">
+        </label>
+        <img id="preview" class="preview" alt="" hidden>
+        <textarea id="pDesc" rows="3" placeholder="Descrição" required></textarea>
+        <button class="btn" type="submit">Publicar produto</button>
+        <p id="sellMsg" class="msg"></p>
+      </form>
+    </section>
+
+    <section id="meus" class="panel">
+      <h2>Meus produtos à venda</h2>
+      <div id="myGrid" class="grid"></div>
+    </section>
+
+    <section id="carrinho" class="panel">
+      <h2>Carrinho de compras</h2>
+      <div id="cartList"></div>
+      <div class="total">Total: <strong id="cartTotal">0</strong></div>
+      <button id="checkout" class="btn">Finalizar compra</button>
+      <p id="cartMsg" class="msg"></p>
+    </section>
+
+    <section id="historico" class="panel">
+      <h2>Minhas vendas</h2>
+      <div id="salesList"></div>
+      <h2 class="mt">Minhas compras</h2>
+      <div id="purchasesList"></div>
+    </section>
+
+    <section id="perfil" class="panel">
+      <h2>O meu perfil</h2>
+      <div class="profile">
+        <div id="profileAvatar"></div>
+        <div><strong id="profileName"></strong><br><span id="profileEmail" class="seller"></span></div>
+      </div>
+      <label class="filelabel">Alterar foto de perfil
+        <input type="file" id="avatarInput" accept="image/*">
+      </label>
+      <button id="removeAvatar" class="btn danger" type="button">Remover foto</button>
+      <p id="profileMsg" class="msg"></p>
+    </section>
+
+    <section id="livre" class="panel">
+      <h2>Consumidor</h2>
+      <p>Escreva aqui o texto desta página.</p>
+    </section>
+  </main>
+</div>
+
+<!-- Imagem do produto em tamanho grande -->
+<div id="lightbox" class="lightbox" hidden>
+  <button id="lbClose" class="lb-close" type="button" aria-label="Fechar">✕</button>
+  <figure class="lb-figure">
+    <div class="lb-frame"><img id="lbImg" src="" alt=""></div>
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="produtos.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
