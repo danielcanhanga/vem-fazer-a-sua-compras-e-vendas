@@ -17,12 +17,13 @@ const LOJA = {
 //  mostrarCodigoNoEcra: true = MODO TESTE (mostra o código no ecrã).
 //  Ponha false quando o envio estiver configurado!
 // -----------------------------------------------------
+
 const EMAIL = {
-  publicKey: 'SUA_PUBLIC_KEY',
-  serviceId: 'SEU_SERVICE_ID',
-  templateAuth: 'SEU_TEMPLATE_DE_CODIGO',   // email com o código de verificação
-  templateId: 'SEU_TEMPLATE_DE_COMPRA',     // email de confirmação de compra (opcional)
-  emailDono: 'seuemail@exemplo.com'
+  publicKey: 'XvYfXtNDzjvQwjc9f',
+  serviceId: 'service_outubro2004',
+  templateAuth: 'template_dk9871b',
+  templateId: 'SEU_TEMPLATE_DE_COMPRA',
+  emailDono: 'canhangamoises4@gmail.com'
 };
 const SMS = { endpoint: '', mostrarCodigoNoEcra: true };
 
