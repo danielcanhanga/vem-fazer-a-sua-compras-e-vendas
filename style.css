@@ -1,0 +1,269 @@
+/* =====================================================
+   ESTILOS DO SITE
+   1. Base   2. Conta   3. Loja: topo e menu   4. Formulários
+   5. Produtos   6. Carrinho   7. Perfil e histórico
+   8. Imagem grande   9. Responsivo
+   ===================================================== */
+
+/* ---------- 1. BASE ---------- */
+:root{
+  --verde-escuro:#073d22;
+  --verde:#0e7a3f;
+  --verde-vivo:#19a853;
+  --ouro:#f5b800;
+  --ouro-claro:#ffe27a;
+  --fundo:#f3f6f1;
+  --papel:#ffffff;
+  --texto:#16241c;
+  --texto-suave:#5b6b61;
+  --linha:#dfe7dd;
+  --erro:#c0392b;
+  --raio:16px;
+  --sombra:0 10px 30px rgba(7,61,34,.12);
+  --fonte:"Trebuchet MS","Segoe UI",Arial,sans-serif;
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ -webkit-text-size-adjust:100%; }
+body{ font-family:var(--fonte); background:var(--fundo); color:var(--texto); line-height:1.45; }
+img{ max-width:100%; }
+button{ font-family:inherit; }
+[hidden]{ display:none !important; }
+:focus-visible{ outline:3px solid var(--ouro); outline-offset:2px; }
+
+/* ---------- 2. CONTA ---------- */
+#authView{
+  min-height:100vh;
+  display:flex; flex-direction:column; align-items:center; gap:28px;
+  padding:40px 18px 60px;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(245,184,0,.25), transparent 40%),
+    linear-gradient(160deg, var(--verde-escuro), var(--verde) 70%, var(--verde-vivo));
+}
+#authView .video-topo{
+  width:100%; max-width:980px; border-radius:28px; overflow:hidden; background:#000;
+  border:1px solid rgba(255,255,255,.25); box-shadow:0 20px 50px rgba(0,0,0,.3);
+}
+#authView .video-topo video{ display:block; width:100%; height:auto; max-height:380px; object-fit:cover; }
+#authView .video-erro{ padding:18px; color:#fff; background:#7a1d12; text-align:center; font-size:.95rem; }
+@media (max-width:600px){
+  #authView .video-topo{ border-radius:20px; }
+  #authView .video-topo video{ max-height:220px; }
+}
+#authView .hero{
+  position:relative; width:100%; max-width:980px; height:300px;
+  border-radius:28px; overflow:hidden; display:flex; align-items:center;
+  background:linear-gradient(120deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
+  border:1px solid rgba(255,255,255,.25);
+  box-shadow:0 20px 50px rgba(0,0,0,.3);
+}
+#authView .hero img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+
+#authView .hero::after{ content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(4,40,22,.85), rgba(4,40,22,0) 75%); }
+#authView .hero-text{ position:relative; z-index:2; padding:0 34px; max-width:520px; color:#fff; }
+#authView .hero-text h1{ font-size:clamp(1.6rem, 1rem + 2.6vw, 2.8rem); line-height:1.1; margin-bottom:10px; }
+#authView .hero-text p{ font-size:1.05rem; color:#e6f5ea; }
+
+#authView .container{ width:100%; max-width:420px; }
+#authView .card{
+  background:var(--papel); border-radius:24px; padding:36px 32px;
+  box-shadow:0 24px 60px rgba(0,0,0,.3); text-align:center;
+  border-top:6px solid var(--ouro);
+}
+#authView h2{ color:var(--verde-escuro); margin-bottom:18px; font-size:1.7rem; }
+#authView .field{
+  display:flex; align-items:center; gap:8px; margin-bottom:14px;
+  background:var(--fundo); border:2px solid var(--linha); border-radius:12px; padding:2px 14px;
+}
+#authView .field:focus-within{ border-color:var(--verde-vivo); box-shadow:0 0 0 4px rgba(25,168,83,.18); background:#fff; }
+#authView .field input{ flex:1; min-width:0; border:none; background:transparent; padding:13px 4px; font-size:1rem; outline:none; color:var(--texto); }
+#authView .eye{ background:none; border:none; cursor:pointer; font-size:1.05rem; }
+#authView .filelabel{ display:grid; gap:6px; font-size:.85rem; margin-bottom:14px; color:var(--texto-suave); text-align:left; }
+#authView .row{ display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:.85rem; margin-bottom:16px; color:var(--texto-suave); }
+#authView a{ color:var(--verde); font-weight:700; text-decoration:none; }
+#authView a:hover{ text-decoration:underline; }
+#authView .btn{
+  width:100%; padding:14px; border:none; border-radius:12px; cursor:pointer;
+  background:linear-gradient(var(--ouro-claro), var(--ouro)); color:#2b2200;
+  font-size:1.08rem; font-weight:800; box-shadow:0 6px 16px rgba(245,184,0,.4);
+  transition:transform .15s, box-shadow .15s;
+}
+#authView .btn:hover{ transform:translateY(-2px); box-shadow:0 10px 22px rgba(245,184,0,.5); }
+#authView .btn:active{ transform:translateY(1px); }
+#authView hr{ border:none; border-top:2px dashed var(--linha); margin:18px 0 12px; }
+#authView .small{ font-size:.92rem; color:var(--texto-suave); margin-bottom:12px; }
+#authView hr + .small{ margin-bottom:0; }
+#authView .msg{ margin-top:10px; font-size:.9rem; min-height:1.1em; font-weight:600; }
+#authView .msg.error{ color:var(--erro); }
+#authView .msg.ok{ color:var(--verde); }
+
+/* ---------- 3. LOJA: TOPO E MENU ---------- */
+#shopView{ min-height:100vh; }
+#shopView .topbar{
+  position:sticky; top:0; z-index:50;
+  display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; justify-content:space-between;
+  padding:12px 20px; color:#fff;
+  background:linear-gradient(100deg, var(--verde-escuro), var(--verde));
+  border-bottom:4px solid var(--ouro);
+  box-shadow:0 4px 18px rgba(0,0,0,.2);
+}
+#shopView .topbar h1{ font-size:clamp(1.15rem, 1rem + 1vw, 1.6rem); display:flex; align-items:center; gap:10px; }
+#shopView .brand{ width:34px; height:34px; object-fit:cover; border-radius:50%; }
+#shopView .topbar nav{ display:flex; flex-wrap:wrap; gap:6px; }
+#shopView .tab{
+  background:transparent; color:#f0ebeb; border:none; padding:8px 16px;
+  border-radius:999px; cursor:pointer; font-size:.95rem; font-weight:600; transition:background .15s;
+}
+#shopView .tab:hover{ background:rgba(255,255,255,.18); }
+#shopView .tab.active{ background:var(--ouro); color:#2b2200; }
+#shopView .user{ display:flex; align-items:center; gap:8px; font-weight:600; }
+#shopView .btn-out{ background:#ede7e7; border:none; border-radius:999px; padding:7px 14px; cursor:pointer; font-weight:700; color:var(--verde-escuro); }
+#shopView .btn-out:hover{ background:var(--ouro-claro); }
+
+#shopView main{ 
+  max-width:1100px; 
+  margin:26px auto; 
+  padding:0 18px; }
+#shopView .panel{ 
+  display:none; }
+#shopView .panel.active{ 
+  display:block; }
+#shopView h2{ 
+  margin-bottom:16px; 
+  color:var(--verde-escuro); }
+
+/* ---------- 4. FORMULÁRIOS E BOTÕES ---------- */
+#shopView input, #shopView select, #shopView textarea{
+  max-width:100%; min-width:0; padding:11px 13px;
+  border:2px solid var(--linha); border-radius:12px; background:#fff;
+  color:var(--texto); font-size:1rem; font-family:inherit;
+}
+#shopView input:focus, #shopView select:focus, #shopView textarea:focus{ border-color:var(--verde-vivo); outline:none; box-shadow:0 0 0 4px rgba(25,168,83,.15); }
+#shopView input[type="file"]{ width:100%; font-size:.9rem; }
+#shopView .filters{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px; }
+#shopView .filters input{ flex:1; min-width:180px; }
+#shopView .sell{ display:grid; gap:12px; max-width:500px; background:#fff; padding:24px; border-radius:var(--raio); box-shadow:var(--sombra); }
+#shopView .sell > *{ min-width:0; }
+#shopView .filelabel{ display:grid; gap:6px; font-size:.9rem; color:var(--texto-suave); margin-bottom:10px; }
+#shopView .preview{ max-width:160px; border-radius:12px; border:2px solid var(--ouro); }
+#shopView .btn{
+  padding:11px 18px; border:none; border-radius:12px; cursor:pointer;
+  background:linear-gradient(var(--ouro-claro), var(--ouro)); font-weight:800; color:#2b2200;
+  transition:transform .15s, filter .15s;
+}
+#shopView .btn:hover{ filter:brightness(1.05); transform:translateY(-1px); }
+#shopView .btn:disabled{ opacity:.5; cursor:not-allowed; transform:none; }
+#shopView .btn.danger{ background:#fde4e0; color:#8a1f12; }
+#shopView .msg{ margin-top:10px; min-height:1.1em; font-weight:600; }
+#shopView .msg.ok{ color:var(--verde); }
+#shopView .msg.error{ color:var(--erro); }
+#shopView .empty{ color:var(--texto-suave); padding:20px 0; }
+#shopView .wa{ color:#fff; background:#25a244; padding:6px 12px; border-radius:999px; text-decoration:none; margin-left:6px; }
+
+/* ---------- 5. PRODUTOS ---------- */
+#shopView .banner{
+  position:relative; height:190px; border-radius:22px; overflow:hidden; margin-bottom:22px;
+  background:linear-gradient(110deg, var(--verde-escuro), var(--verde-vivo));
+  display:flex; align-items:center; box-shadow:var(--sombra);
+}
+#shopView .banner img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+#shopView .banner::after{ content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(223, 232, 228, 0.8), transparent 80%); }
+#shopView .banner h2{ position:relative; z-index:2; margin:0; padding:0 30px; color:#040404; font-size:clamp(1.3rem, 1rem + 1.6vw, 2.1rem); max-width:520px; }
+#shopView .grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(215px, 1fr)); gap:18px; }
+#shopView .card{
+  background:#fff; border-radius:var(--raio); padding:12px 12px 16px;
+  display:flex; flex-direction:column; gap:6px; box-shadow:0 3px 12px rgba(7,61,34,.08);
+  border:1px solid var(--linha); transition:transform .2s, box-shadow .2s;
+}
+#shopView .card:hover{ transform:translateY(-4px); box-shadow:var(--sombra); }
+#shopView .card .photo{ width:100%; height:160px; object-fit:cover; border-radius:12px; background:var(--fundo); cursor:zoom-in; }
+#shopView .card .icon{ height:160px; display:grid; place-items:center; font-size:3.4rem; background:var(--fundo); border-radius:12px; }
+#shopView .card .cat{ font-size:.78rem; color:var(--verde); font-weight:700; margin-top:4px; }
+#shopView .card h3{ font-size:1.05rem; }
+#shopView .card p{ font-size:.88rem; color:var(--texto-suave); flex:1; }
+#shopView .card .price{ font-weight:800; font-size:1.2rem; color:var(--verde-escuro); }
+#shopView .card .seller{ font-size:.8rem; color:var(--texto-suave); margin-bottom:6px; }
+
+/* categorias separadas */
+#shopView .chips{ display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:10px; scrollbar-width:thin; }
+#shopView .chip{ flex:0 0 auto; border:2px solid var(--linha); background:#fff; color:var(--verde-escuro); border-radius:999px; padding:8px 16px; font-weight:700; cursor:pointer; transition:background .15s, border-color .15s; }
+#shopView .chip:hover{ background:var(--ouro-claro); border-color:var(--ouro); }
+#shopView .cat-block{ margin-bottom:38px; scroll-margin-top:90px; }
+#shopView .cat-title{ display:flex; align-items:center; gap:10px; font-size:1.4rem; color:var(--verde-escuro); padding-bottom:8px; margin-bottom:16px; border-bottom:3px solid var(--ouro); }
+#shopView .cat-title span{ font-size:1.6rem; }
+#shopView .cat-title small{ margin-left:auto; font-size:.85rem; font-weight:600; color:var(--texto-suave); }
+
+/* ---------- 6. CARRINHO ---------- */
+#shopView .cart-item{
+  display:flex; align-items:center; gap:12px; background:#fff; border:1px solid var(--linha);
+  border-radius:14px; padding:10px 12px; margin-bottom:10px; box-shadow:0 2px 8px rgba(7,61,34,.06);
+}
+#shopView .cart-item .info{ flex:1; }
+#shopView .cart-item button{ min-width:34px; padding:5px 10px; cursor:pointer; border-radius:10px; border:1px solid var(--linha); background:var(--fundo); font-weight:700; }
+#shopView .cart-item button:hover{ background:var(--ouro-claro); }
+#shopView .cart-item .thumb{ width:56px; height:56px; object-fit:cover; border-radius:10px; cursor:zoom-in; }
+#shopView .total{ margin:18px 0; font-size:1.3rem; }
+
+/* ---------- 7. PERFIL E HISTÓRICO ---------- */
+#shopView .avatar{
+  border-radius:50%; object-fit:cover; display:inline-grid; place-items:center; vertical-align:middle;
+  background:var(--ouro); color:#2b2200; font-weight:800;
+}
+#shopView .avatar.sm{ width:32px; height:32px; font-size:.9rem; }
+#shopView .avatar.lg{ width:96px; height:96px; font-size:2.4rem; border:4px solid var(--ouro); }
+#shopView .profile{ display:flex; align-items:center; gap:16px; margin-bottom:18px; }
+#shopView .seller{ color:var(--texto-suave); }
+#shopView h2.mt{ margin-top:30px; }
+#shopView .rec{
+  display:flex; flex-wrap:wrap; align-items:center; gap:12px; background:#fff;
+  border:1px solid var(--linha); border-left:5px solid var(--verde-vivo);
+  border-radius:12px; padding:10px 14px; margin-bottom:8px;
+}
+#shopView .rec .info{ flex:1; }
+#shopView .rec-icon{ font-size:2rem; }
+
+/* ---------- 8. IMAGEM GRANDE ---------- */
+.lightbox{ position:fixed; inset:0; z-index:1000; padding:16px; background:rgba(0,0,0,.88); display:flex; align-items:center; justify-content:center; animation:lbFade .2s ease; }
+.lb-figure{ margin:0; max-width:96vw; text-align:center; font-family:var(--fonte); }
+.lb-frame{ display:inline-block; overflow:hidden; border-radius:14px; background:#fff; box-shadow:0 10px 40px rgba(0,0,0,.6); }
+.lb-frame img{ display:block; max-width:92vw; max-height:78vh; object-fit:contain; cursor:zoom-in; transition:transform .25s ease; }
+.lb-frame img.zoomed{ transform:scale(2.2); cursor:zoom-out; }
+.lb-figure figcaption{ color:#fff; margin-top:12px; font-size:1.05rem; }
+.lb-figure figcaption small{ display:block; color:var(--ouro-claro); font-weight:700; margin-top:2px; }
+.lb-close{ position:absolute; top:14px; right:18px; width:44px; height:44px; border:none; border-radius:50%; background:#fff; color:#222; font-size:1.3rem; font-weight:700; cursor:pointer; }
+.lb-close:hover{ background:var(--ouro); }
+@keyframes lbFade{ from{ opacity:0; } to{ opacity:1; } }
+
+/* ---------- 9. RESPONSIVO ---------- */
+@media (min-width:1280px){
+  #shopView main{ max-width:1240px; }
+  #shopView .grid{ grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); }
+  #shopView .card .photo, #shopView .card .icon{ height:190px; }
+  #shopView .banner{ height:230px; }
+}
+@media (max-width:900px){
+  #shopView .topbar{ padding:10px 12px; }
+  #shopView .tab{ padding:8px 12px; font-size:.9rem; }
+}
+@media (max-width:600px){
+  #authView{ padding:16px 12px 40px; }
+  #authView .hero{ height:200px; border-radius:20px; }
+  #authView .hero-text{ padding:0 20px; }
+  #authView .card{ padding:26px 18px; border-radius:20px; }
+  #shopView .topbar nav{ order:3; flex-wrap:nowrap; width:100%; overflow-x:auto; padding-bottom:4px; scrollbar-width:thin; }
+  #shopView .tab{ flex:0 0 auto; white-space:nowrap; }
+  #shopView .user{ margin-left:auto; }
+  #shopView main{ padding:0 12px; margin:16px auto; }
+  #shopView .banner{ height:130px; }
+  #shopView .banner h2{ padding:0 18px; }
+  #shopView .grid{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
+  #shopView .card{ padding:8px 8px 12px; }
+  #shopView .card .photo, #shopView .card .icon{ height:115px; }
+  #shopView .card p{ font-size:.8rem; }
+  #shopView .cart-item{ flex-wrap:wrap; }
+  #shopView .filters select{ flex:1 1 100%; }
+  .lb-close{ top:8px; right:8px; }
+}
+@media (max-width:360px){ #shopView .grid{ grid-template-columns:1fr; } }
+@media (max-height:520px){ .lb-frame img{ max-height:68vh; } }
+@media (pointer:coarse){ #shopView .btn, #shopView .tab, #shopView .btn-out, .lb-close{ min-height:46px; } }
+@media (prefers-reduced-motion:reduce){ *{ transition:none !important; animation:none !important; } }
