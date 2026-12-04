@@ -231,10 +231,24 @@ $('resetForm').addEventListener('submit', async e => {
 /* ---------- 3. LOJA ---------- */
 const ICONES = ['🛍️', '📱', '💻', '🎧', '👕', '👟', '🏠', '🍞', '🚗', '📦', '🎁'];
 let ME = null, cartKey = '', shopStarted = false;
+let nuvemProdutos = [];
+let fdb = null, fauth = null;
+try {
+  firebase.initializeApp(FIREBASE);
+  fdb = firebase.firestore();
+  fauth = firebase.auth();
+} catch (e) { console.error('Firebase:', e); }
+
+function novidadesHTML(filtering) {
+  if (filtering || !nuvemProdutos.length) return '';
+  const novos = nuvemProdutos.slice(0, 6);
+  return `<section class="cat-block"><h3 class="cat-title"><span>🆕</span> Novidades <small>últimos publicados</small></h3>
+    <div class="grid">${novos.map(p => productCard(p, false)).join('')}</div></section>`;
+}
 
 const allProducts = () => [
   ...PRODUTOS.map(p => ({ ...p, seller: LOJA.nome, sellerId: 'loja' })),
-  ...read('userProducts', [])
+  ...  ...nuvemProdutos
 ];
 const findProduct = id => allProducts().find(p => String(p.id) === String(id));
 const getCart = () => read(cartKey, []);
@@ -267,7 +281,7 @@ function renderStore() {
   const list = allProducts().filter(p => (!cat || p.category === cat) && (!q || (p.name + ' ' + p.desc).toLowerCase().includes(q)));
   if (!list.length) { $('grid').innerHTML = '<p class="empty">Nenhum produto encontrado.</p>'; return; }
   const cats = [...LOJA.categorias, ...new Set(list.map(p => p.category).filter(c => !LOJA.categorias.includes(c)))];
-  $('grid').innerHTML = cats.map((c, i) => {
+  $('grid').innerHTML = novidadesHTML(filtering) + cats.map((c, i) => {
     const items = list.filter(p => p.category === c);
     if (!items.length && filtering) return '';
     return `<section class="cat-block" id="${catId(i)}">
@@ -277,7 +291,7 @@ function renderStore() {
   }).join('');
 }
 function renderMine() {
-  const list = read('userProducts', []).filter(p => p.sellerId === ME.email);
+  const list = nuvemProdutos.filter(p => p.sellerId === ME.email);
   $('myGrid').innerHTML = list.length ? list.map(p => productCard(p, true)).join('') : '<p class="empty">Ainda não publicou produtos. Vá ao separador Vender.</p>';
 }
 
@@ -347,6 +361,10 @@ function initShop() {
   renderProfile(); renderStore(); renderCart(); setTab('loja');
   if (shopStarted) return;
   shopStarted = true;
+   if (fdb) fdb.collection('produtos').orderBy('criado', 'desc').limit(200).onSnapshot(snap => {
+  nuvemProdutos = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  renderStore(); renderMine(); renderCart();
+}, err => console.error(err));
 
   // categorias e ícones
   $('categoryFilter').innerHTML = '<option value="">Todas as categorias</option>' + LOJA.categorias.map(c => `<option>${esc(c)}</option>`).join('');
@@ -413,24 +431,35 @@ function initShop() {
         { publicKey: EMAIL.publicKey }).catch(() => {});
     }
   });
-
   // Vender
   $('pImage').addEventListener('change', async () => {
     const f = $('pImage').files[0], pv = $('preview');
     if (!f) { pv.hidden = true; return; }
-    try { pv.src = await resizeImage(f, 900); pv.hidden = false; } catch { pv.hidden = true; }
+    try { pv.src = await resizeImage(f, 700,0.7); pv.hidden = false; } catch { pv.hidden = true; }
   });
-  $('sellForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const msg = $('sellMsg'), list = read('userProducts', []);
-    list.push({ id: 'u' + Date.now(), name: $('pName').value.trim(), price: Number($('pPrice').value),
-      category: $('pCategory').value, icon: $('pIcon').value, image: $('preview').hidden ? '' : $('preview').src,
-      desc: $('pDesc').value.trim(), seller: ME.name, sellerId: ME.email });
-    if (!write('userProducts', list)) return show(msg, 'Sem espaço no navegador. Use uma foto menor.', 'error');
+ $('sellForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = $('sellMsg');
+  if (!fdb) return show(msg, 'Ligação à base de dados indisponível.', 'error');
+  show(msg, 'A publicar...', 'ok');
+  try {
+    const cred = await fauth.signInAnonymously();
+    await fdb.collection('produtos').add({
+      name: $('pName').value.trim(), price: Number($('pPrice').value),
+      category: $('pCategory').value, icon: $('pIcon').value,
+      image: $('preview').hidden ? '' : $('preview').src,
+      desc: $('pDesc').value.trim(), seller: ME.name, sellerId: ME.email,
+      sellerUid: cred.user.uid,
+      criado: firebase.firestore.FieldValue.serverTimestamp()
+    });
     $('sellForm').reset(); $('preview').hidden = true;
-    show(msg, 'Produto publicado!', 'ok'); renderStore();
+    show(msg, 'Produto publicado!', 'ok');
     setTimeout(() => show(msg, '', ''), 2500);
-  });
+  } catch (err) {
+    console.error(err);
+    show(msg, 'Não foi possível publicar. Tente com uma foto menor.', 'error');
+  }
+});
 
   // Perfil
   const saveAvatar = avatar => {
