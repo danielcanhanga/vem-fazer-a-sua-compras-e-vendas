@@ -25,7 +25,7 @@ const EMAIL = {
   templateId: 'SEU_TEMPLATE_DE_COMPRA',
   emailDono: 'canhangamoises4@gmail.com'
 };
-const SMS = { endpoint: '', mostrarCodigoNoEcra: true };
+const SMS = { endpoint: '', mostrarCodigoNoEcra: false };
 const FIREBASE = {
   apiKey: "AIzaSyAv_sfeCrOSC8-6Oaup77ltLarpSDf1XOU",
   authDomain: "vem-fazer-a-sua-compras-online.firebaseapp.com",
