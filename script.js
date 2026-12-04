@@ -245,10 +245,9 @@ function novidadesHTML(filtering) {
   return `<section class="cat-block"><h3 class="cat-title"><span>🆕</span> Novidades <small>últimos publicados</small></h3>
     <div class="grid">${novos.map(p => productCard(p, false)).join('')}</div></section>`;
 }
-
 const allProducts = () => [
   ...PRODUTOS.map(p => ({ ...p, seller: LOJA.nome, sellerId: 'loja' })),
-  ...  ...nuvemProdutos
+  ...nuvemProdutos
 ];
 const findProduct = id => allProducts().find(p => String(p.id) === String(id));
 const getCart = () => read(cartKey, []);
