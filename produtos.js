@@ -26,6 +26,14 @@ const EMAIL = {
   emailDono: 'canhangamoises4@gmail.com'
 };
 const SMS = { endpoint: '', mostrarCodigoNoEcra: true };
+const FIREBASE = {
+  apiKey: "AIzaSyAv_sfeCrOSC8-6Oaup77ltLarpSDf1XOU",
+  authDomain: "vem-fazer-a-sua-compras-online.firebaseapp.com",
+  projectId: "vem-fazer-a-sua-compras-online",
+  storageBucket: "vem-fazer-a-sua-compras-online.firebasestorage.app",
+  messagingSenderId: "735319763907",
+  appId: "1:735319763907:web:3d436904eae2461a0b2b76"
+};
 
 // -----------------------------------------------------
 //  FOTOS DOS PRODUTOS
