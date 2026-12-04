@@ -6,6 +6,9 @@
 <title>Loja online 💻📱 - Compra 🛒 Vendas</title>
 <link rel="stylesheet" href="style.css">
 <link rel="shortcut icon" href="Lojaonline2.png" type="image/png">
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#073d22">
+<link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 
@@ -14,7 +17,7 @@
 
   <!-- Vídeo dos produtos (ficheiro: videos/produtos.mp4) -->
   <div class="video-topo">
-    <video id="videoProdutos" src="j" autoplay muted loop playsinline preload="auto" controls></video>
+   <video id="videoProdutos" src="videos/produtos.mp4" autoplay muted loop playsinline preload="auto" controls></video>
     <p class="video-erro" id="videoErro" hidden>Vídeo não encontrado. Guarde o ficheiro em <b>videos/produtos.mp4</b> (formato MP4).</p>
   </div>
   <div class="hero">
@@ -206,5 +209,8 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="produtos.js"></script>
 <script src="script.js"></script>
+  <script>
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
 </body>
 </html>
