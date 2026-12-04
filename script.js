@@ -392,9 +392,9 @@ function initShop() {
       add.textContent = '✓ Adicionado'; setTimeout(() => add.textContent = 'Adicionar ao carrinho', 1000);
     }
     if (del && confirm('Remover este produto?')) {
-      write('userProducts', read('userProducts', []).filter(p => String(p.id) !== del.dataset.del));
-      renderMine(); renderStore();
-    }
+  fdb.collection('produtos').doc(del.dataset.del).delete()
+    .catch(() => alert('Não foi possível remover. Só pode remover no mesmo navegador onde publicou.'));
+}
   };
   $('grid').addEventListener('click', productClicks);
   $('myGrid').addEventListener('click', productClicks);
